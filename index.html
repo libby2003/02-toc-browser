@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>國中國文篇目表（民國74–76年）</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 頁首：標題與說明 -->
+  <header>
+    <h1>國中國文篇目表</h1>
+    <p class="note">國立編譯館《國文》第一至六冊（民國74–76年版）目次。只收篇目資訊，不含課文。</p>
+  </header>
+
+  <!-- 搜尋與篩選區：下拉選單的選項由 app.js 從 CSV 自動產生 -->
+  <section class="controls">
+    <label>關鍵字
+      <input type="search" id="keyword" placeholder="搜尋篇名、課名、作者">
+    </label>
+    <label>出版年 <select id="filter-year"></select></label>
+    <label>冊次 <select id="filter-volume"></select></label>
+    <label>作者 <select id="filter-author"></select></label>
+    <label>文體 <select id="filter-genre"></select></label>
+    <button id="reset">清除條件</button>
+  </section>
+
+  <!-- 結果筆數 -->
+  <p id="count" class="count"></p>
+
+  <!-- 結果表格：表頭和內容都由 app.js 產生 -->
+  <div class="table-wrap">
+    <table>
+      <thead><tr id="table-head"></tr></thead>
+      <tbody id="table-body"></tbody>
+    </table>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+/* ===== 基本設定：字型、顏色 ===== */
+:root {
+  --bg: #fbfaf7;
+  --text: #222;
+  --muted: #666;
+  --line: #ddd8cc;
+  --accent: #8a3b2e;   /* 主色：暗紅，像書的封面 */
+  --row-alt: #f3f0e8;  /* 表格隔行底色 */
+}
+body {
+  margin: 0;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.6;
+}
+header, .controls, .count, .table-wrap {
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ===== 標題 ===== */
+h1 { color: var(--accent); margin: 8px 0 4px; font-size: 1.6rem; }
+.note { color: var(--muted); margin: 0 0 16px; font-size: 0.9rem; }
+
+/* ===== 搜尋與篩選區 ===== */
+.controls {
+  display: flex;
+  flex-wrap: wrap;       /* 畫面窄時自動換行 */
+  gap: 10px 16px;
+  align-items: end;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.controls label { display: flex; flex-direction: column; font-size: 0.85rem; color: var(--muted); }
+.controls input, .controls select, .controls button {
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--text);
+}
+.controls input { min-width: 200px; }
+.controls button { cursor: pointer; }
+.controls button:hover { border-color: var(--accent); color: var(--accent); }
+
+.count { color: var(--muted); font-size: 0.9rem; }
+
+/* ===== 結果表格 ===== */
+.table-wrap { overflow-x: auto; }   /* 手機上表格太寬時可以左右滑 */
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th {
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;       /* 表頭可以點來排序 */
+  user-select: none;
+}
+th:hover { text-decoration: underline; }
+tbody tr:nth-child(even) { background: var(--row-alt); }
+td.empty { text-align: center; color: var(--muted); padding: 24px; }
