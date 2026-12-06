@@ -14,6 +14,8 @@ const COLUMNS = [
   { key: '篇名',   label: '篇名' },
   { key: '作者',   label: '作者' },
   { key: '文體',   label: '文體' },
+  { key: '朝代',   label: '朝代' },
+  { key: '時期',   label: '時期' },
 ];
 
 // ----- 2. 全域狀態 -----
